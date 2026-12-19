@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard - Bank Application{% endblock %}
+{% block content %}
+<h1>Welcome, <span id="welcomeName">...</span></h1>
+<div id="message" class="alert" hidden></div>
+
+<!-- Step 1: KYC (customer details). Shown only when the customer profile does not exist yet. -->
+<section class="card" id="kycSection" hidden>
+    <h2>Step 1: Complete your customer profile (KYC)</h2>
+    <form id="kycForm" novalidate>
+        <div class="grid2">
+            <div><label for="full_name">Full name</label><input id="full_name" type="text" required></div>
+            <div><label for="phone">Phone</label><input id="phone" type="tel" placeholder="9876543210" required></div>
+            <div><label for="date_of_birth">Date of birth</label><input id="date_of_birth" type="date" required></div>
+            <div><label for="address">Address</label><input id="address" type="text" required></div>
+        </div>
+        <button type="submit" class="btn primary">Save profile</button>
+    </form>
+</section>
+
+<!-- Step 2: open the bank account. Shown when the profile exists but the account does not. -->
+<section class="card" id="openSection" hidden>
+    <h2>Step 2: Open your bank account</h2>
+    <form id="openForm">
+        <label for="account_type">Account type</label>
+        <select id="account_type"><option value="SAVINGS">Savings</option><option value="CURRENT">Current</option></select>
+        <button type="submit" class="btn primary">Open account</button>
+    </form>
+</section>
+
+<!-- Step 3: set the transaction PIN. Shown when the account exists but the PIN is not set. -->
+<section class="card" id="pinSection" hidden>
+    <h2>Step 3: Set your transaction PIN</h2>
+    <p class="muted">The PIN (4 to 6 digits) is needed for withdraw and transfer. It is stored only as a hash.</p>
+    <form id="pinForm" novalidate>
+        <div class="grid2">
+            <div><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></div>
+            <div><label for="confirm_pin">Confirm PIN</label><input id="confirm_pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required></div>
+        </div>
+        <button type="submit" class="btn primary">Set PIN</button>
+    </form>
+</section>
+
+<!-- The account summary: shown when the account exists. -->
+<section id="accountSection" hidden>
+    <div class="card balance-card">
+        <div>
+            <div class="muted">Available balance</div>
+            <div class="balance" id="balance">-</div>
+        </div>
+        <div class="account-info">
+            <div><span class="muted">Account holder</span><strong id="holder">-</strong></div>
+            <div><span class="muted">Account number</span><strong id="accountNumber">-</strong></div>
+            <div><span class="muted">Type / Status</span><strong id="accountMeta">-</strong></div>
+            <div><span class="muted">KYC status</span><strong id="kycStatus">-</strong></div>
+        </div>
+    </div>
+    <div class="actions">
+        <a class="btn primary" href="/money/">Deposit / Withdraw / Transfer</a>
+        <a class="btn" href="/history/">Full history</a>
+    </div>
+    <section class="card">
+        <h2>Recent transactions</h2>
+        <div id="recent" class="muted">Loading...</div>
+    </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}

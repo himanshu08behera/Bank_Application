@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Bank Application{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Every page extends this base page (like your dummy.html): the top bar and the scripts are written only once here. -->
+    <header class="topbar">
+        <a class="brand" href="/dashboard/">&#127974; Bank Application</a>
+        <nav id="nav"></nav>  <!-- the menu links are added by api.js (different links for logged in / logged out) -->
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">Secure banking demo built with Django, DRF, PostgreSQL and JWT</footer>
+
+    <script src="{% static 'js/api.js' %}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/auth/register/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"testuser\",\r
+
+    \    \"email\": \"testuser@gmail.com\",\r
+
+    \    \"password\": \"Test@_22\",\r
+
+    \    \"re_password\": \"Test@_22\"\r
+
+    }"
+order: 1000

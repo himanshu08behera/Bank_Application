@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login - Bank Application{% endblock %}
+{% block content %}
+<section class="card narrow">
+    <h1>Login</h1>
+    <p class="muted">Use your username or your email.</p>
+    <div id="message" class="alert" hidden></div>
+    <form id="loginForm" novalidate>
+        <label for="identifier">Username or Email</label>
+        <input id="identifier" name="identifier" type="text" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <button type="submit" class="btn primary" id="submitBtn">Login</button>
+    </form>
+    <p class="muted center">New here? <a href="/register/">Create an account</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/login.js' %}"></script>{% endblock %}

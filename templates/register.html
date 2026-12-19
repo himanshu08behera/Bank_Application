@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register - Bank Application{% endblock %}
+{% block content %}
+<section class="card narrow">
+    <h1>Create your account</h1>
+    <div id="message" class="alert" hidden></div>
+    <form id="registerForm" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <small class="hint">Only English letters and underscore. Capital and small letters are different (Rahul and rahul are two usernames).</small>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required>
+        <small class="hint">At least 8 characters. Not a common password and not only numbers.</small>
+
+        <label for="re_password">Confirm password</label>
+        <input id="re_password" name="re_password" type="password" autocomplete="new-password" required>
+
+        <button type="submit" class="btn primary" id="submitBtn">Register</button>
+    </form>
+    <p class="muted center">Already registered? <a href="/login/">Login</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/register.js' %}"></script>{% endblock %}
