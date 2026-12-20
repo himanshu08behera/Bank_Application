@@ -47,7 +47,7 @@ class TransactionSerializer(serializers.ModelSerializer):
         value = obj.from_balance_after if self.is_sender(obj) else obj.to_balance_after
         return str(value) if value is not None else None
 
-    def get_counterparty_account(self, obj):
+    def get_counterparty_account(self, obj): # it will shpw who was on the other side
         if obj.transaction_type != 'TRANSFER':
             return None
         other = obj.to_account if self.is_sender(obj) else obj.from_account  # the account on the other side
